@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+    if [ -d /run/systemd/system ]; then
+        systemctl disable --now fp0081d.service || true
+    fi
+    conf=/etc/systemd/system/fprintd.service.d/fp0081.conf
+    if grep -q "Written by fp0081" "$conf" 2>/dev/null; then
+        rm -f "$conf"
+        rmdir --ignore-fail-on-non-empty "$(dirname "$conf")" || true
+    fi
+fi
+exit 0

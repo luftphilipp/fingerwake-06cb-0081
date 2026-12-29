@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    systemctl try-restart fprintd.service || true
+fi
+# "purge" also deletes the stored fingerprints.
+if [ "$1" = purge ]; then
+    rm -rf /var/lib/fp0081 /var/log/fp0081
+fi
+exit 0

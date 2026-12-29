@@ -1,0 +1,61 @@
+[Unit]
+Description=Fingerprint service for the Synaptics 06cb:0081
+After=dbus.service
+# Only one program may use the sensor. This is an older version of it.
+Conflicts=fp0081-bridge.service
+
+[Service]
+ExecStart=/usr/libexec/fp0081d run
+Restart=on-failure
+RestartSec=5
+# Something is missing that only the command fp0081 can bring back.
+RestartPreventExitStatus=3 6
+UMask=0077
+
+# The program runs as root, because the pairing key needs the laptop's serial number. So take
+# away everything else that root could do.
+CapabilityBoundingSet=
+NoNewPrivileges=true
+ProtectSystem=strict
+# Makes both folders if they are missing. The second one belongs to fprintd: read only.
+StateDirectory=fp0081 fprint
+StateDirectoryMode=0700
+ReadOnlyPaths=/var/lib/fprint
+ProtectHome=true
+PrivateTmp=true
+DevicePolicy=closed
+DeviceAllow=char-usb_device rw
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectProc=invisible
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+# It still has the user id of root, so hide the files of root that it never needs. Of /etc it sees
+# only what the program loader needs, so no passwords, keys or Wi-Fi settings.
+TemporaryFileSystem=/etc:ro
+BindReadOnlyPaths=-/etc/ld.so.cache -/etc/alternatives -/etc/localtime
+InaccessiblePaths=-/boot -/srv -/opt -/mnt -/media
+InaccessiblePaths=-/var/backups -/var/cache -/var/log -/var/mail -/var/spool
+# Programs and libraries can only be loaded from /usr, which it cannot change.
+NoExecPaths=/ /tmp /var/tmp /dev/shm
+ExecPaths=/usr
+KeyringMode=private
+# D-Bus and fprintd use AF_UNIX, the USB library uses AF_NETLINK. No internet.
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+IPAddressDeny=any
+# No fingerprint data in crash files.
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

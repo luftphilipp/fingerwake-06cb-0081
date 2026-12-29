@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    # Only after an update, when it is in use already.
+    systemctl try-restart fp0081d.service || true
+    if ! systemctl is-active --quiet fp0081d.service || [ ! -e /var/lib/fp0081/programs/capture.bin ]; then
+        echo "To set up the fingerprint sensor, run: fp0081"
+    fi
+fi
+exit 0

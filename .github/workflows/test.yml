@@ -1,0 +1,43 @@
+name: test
+# Runs only when somebody starts it by hand (Actions > test > Run workflow).
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ["ubuntu:24.04", "ubuntu:26.04", "debian:13"]
+    container: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: A normal user with sudo
+        run: |
+          apt-get update -q
+          apt-get install -y --no-install-recommends sudo python3 python3-gi python3-usb python3-cryptography dbus libglib2.0-bin ca-certificates
+          useradd -m user
+          echo 'user ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/user
+          chown -R user .
+      - name: Tests of the setup
+        run: |
+          runuser -u user -- python3 -W ignore setup/tests/test_setup.py
+          runuser -u user -- dbus-run-session -- python3 -W ignore setup/tests/test_fingers.py
+      - name: A computer without the sensor is not touched
+        run: |
+          if runuser -u user -- ./install.sh; then exit 1; fi
+          test ! -e packaging/out
+      - name: Build the package
+        run: runuser -u user -- ./install.sh --build-only
+      - name: Install it, look for problems, remove it
+        run: |
+          apt-get install -y --no-install-recommends ./packaging/out/*.deb
+          fp0081 --help
+          if fp0081 doctor --lang en; then exit 1; fi
+          if fp0081 setup --lang en; then exit 1; fi
+          test ! -e /etc/systemd/system/fprintd.service.d
+          test ! -e /var/lib/fp0081
+          apt-get purge -y fp0081d
+          test ! -e /var/lib/fp0081 && test ! -e /usr/share/fp0081d

@@ -1,0 +1,17 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/luftphilipp/fingerwake
+
+Files: *
+Copyright: 2026 Hegazymohammed
+           2026 luftphilipp
+License: MIT
+Comment: Based on https://github.com/Hegazymohammed/ideapad520-fingerprint-linux-06cb-0081
+ The program contains Rust libraries from crates.io, listed with their versions in
+ Cargo.lock; they keep their own licenses.
+
+Files: setup/validitysensor/*
+Copyright: 2020 uunicorn
+License: MIT
+
+License: MIT
+@MIT@

@@ -1,0 +1,43 @@
+[package]
+name = "fp0081d"
+version = "2.0.1"
+edition = "2021"
+authors = ["Hegazymohammed", "luftphilipp"]
+# The newest version that a library in Cargo.lock asks for.
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/luftphilipp/fingerwake"
+description = "Fingerprint service for the Synaptics 06cb:0081 sensor"
+
+[dependencies]
+# Uses Debian's libusb, so that Debian's security updates reach it. build.rs checks that it is there.
+rusb = "0.9"
+
+# Encryption building blocks. The sensor's protocol is not standard TLS, so no TLS library fits.
+aes = { version = "0.9", features = ["zeroize"] }
+cbc = "0.2"
+hmac = "0.13"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+p256 = { version = "0.14", features = ["ecdh", "ecdsa"] }
+sha2 = "0.11"
+zeroize = "1"
+# D-Bus, to hear when fprintd wants a finger. Version 6 has no blocking functions any more, so
+# moving to it means rewriting `fprintd.rs`.
+zbus = "5"
+# Ctrl+C and "systemctl stop", without unsafe code.
+signal-hook = "0.3"
+serde = "1"
+
+[build-dependencies]
+cc = "1"
+
+[lints.rust]
+# Allowed in one place only: src/opencv.rs, which calls the C++ code.
+unsafe_code = "deny"
+
+# A small program. If something unexpected happens it ends at once, and systemd starts it again.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

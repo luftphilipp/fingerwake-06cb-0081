@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+target/
+/packaging/out/
+# never commit captures, recordings or logs: they contain fingerprint images and session keys
+captures/
+logs/
+recording-*
+*.pgm
+*.raw
+*.log
+# the programs of Synaptics have no free license
+*.bin
+*.exe
+*.dll

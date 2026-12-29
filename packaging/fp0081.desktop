@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Fingerprint sensor (06cb:0081)
+Name[de]=Fingerabdruck-Sensor (06cb:0081)
+Comment=Set up the sensor, add fingers, look for problems
+Comment[de]=Sensor einrichten, Finger anlernen, Fehler suchen
+Exec=fp0081 --stay
+Icon=auth-fingerprint-symbolic
+Terminal=true
+Categories=Settings;HardwareSettings;
+Keywords=fingerprint;fingerabdruck;finger;
