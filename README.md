@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/banner-en.svg" alt="Fingerwake: the fingerprint sensor 06cb:0081 on Linux" width="760"></p>
 
-# Fingerprint driver for the Synaptics 06cb:0081 on Linux
+# Fingerwake (06cb:0081): Synaptics fingerprint driver for Linux
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
 
@@ -26,8 +26,8 @@ Do you have this sensor? This command shows a line if you do: `lsusb -d 06cb:008
 ## Install
 
 ```
-git clone https://github.com/luftphilipp/fingerwake
-cd fingerwake
+git clone https://github.com/luftphilipp/fingerwake-06cb-0081
+cd fingerwake-06cb-0081
 ./install.sh
 ```
 

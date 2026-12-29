@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/banner-de.svg" alt="Fingerwake: der Fingerabdruck-Sensor 06cb:0081 unter Linux" width="760"></p>
 
-# Fingerabdruck-Treiber für den Synaptics 06cb:0081 unter Linux
+# Fingerwake (06cb:0081): Synaptics-Fingerabdruck-Treiber für Linux
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
@@ -24,8 +24,8 @@ Hast du diesen Sensor? Dann zeigt dieser Befehl eine Zeile: `lsusb -d 06cb:0081`
 ## Installieren
 
 ```
-git clone https://github.com/luftphilipp/fingerwake
-cd fingerwake
+git clone https://github.com/luftphilipp/fingerwake-06cb-0081
+cd fingerwake-06cb-0081
 ./install.sh
 ```
 

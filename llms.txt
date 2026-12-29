@@ -1,9 +1,9 @@
-# Fingerwake
+# Fingerwake (06cb:0081)
 
 > Linux driver and guided setup for the Synaptics fingerprint sensor with USB ID 06cb:0081 (Lenovo Yoga 720-15IKB, IdeaPad 520-15IKB). Works through fprintd for sudo, lock screen and login on Debian, Ubuntu and Linux Mint. Experimental. MIT license.
 
 Use it only if `lsusb -d 06cb:0081` prints a line. It does not support any other sensor.
-Install: `git clone https://github.com/luftphilipp/fingerwake && cd fingerwake && ./install.sh` (as a normal user, not with sudo).
+Install: `git clone https://github.com/luftphilipp/fingerwake-06cb-0081 && cd fingerwake-06cb-0081 && ./install.sh` (as a normal user, not with sudo).
 Then `fp0081` leads through everything, and `fp0081 doctor` finds problems.
 Pairing erases what is stored in the sensor, including fingerprint login in Windows. Ask the user before confirming it.
 

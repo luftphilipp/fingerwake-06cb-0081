@@ -4,7 +4,7 @@ set -e
 [ "$(id -u)" != 0 ] || { echo "Run it as your normal user, without sudo."; exit 1; }
 cd "$(dirname "$0")/.."
 arch=$(dpkg --print-architecture)
-homepage=https://github.com/luftphilipp/fingerwake
+homepage=https://github.com/luftphilipp/fingerwake-06cb-0081
 maintainer="luftphilipp <333669253+luftphilipp@users.noreply.github.com>"
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' fp0081d/Cargo.toml | head -1)
 work=$(mktemp -d)

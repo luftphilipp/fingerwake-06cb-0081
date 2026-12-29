@@ -6,7 +6,7 @@ authors = ["Hegazymohammed", "luftphilipp"]
 # The newest version that a library in Cargo.lock asks for.
 rust-version = "1.89"
 license = "MIT"
-repository = "https://github.com/luftphilipp/fingerwake"
+repository = "https://github.com/luftphilipp/fingerwake-06cb-0081"
 description = "Fingerprint service for the Synaptics 06cb:0081 sensor"
 
 [dependencies]
