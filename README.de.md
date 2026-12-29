@@ -17,7 +17,7 @@ Hast du diesen Sensor? Dann zeigt dieser Befehl eine Zeile: `lsusb -d 06cb:0081`
 | | |
 |---|---|
 | USB-ID | `06cb:0081` (Hersteller Synaptics; in Windows `VID_06CB&PID_0081`) |
-| Bekannte Laptops | Lenovo Yoga 720-15IKB (80X7), Lenovo IdeaPad 520-15IKB |
+| Laptops | 16 Lenovo-Modelle der Reihen Yoga, IdeaPad, Flex und V, siehe [Liste](#welche-laptops-haben-diesen-sensor); getestet auf dem Yoga 720-15IKB (80X7) |
 | Systeme | Debian, Ubuntu, Linux Mint, mit fprintd und systemd |
 | Typische Anzeichen | `fprintd-enroll` meldet „No devices available“; kein Fingerabdruck in den Einstellungen |
 
@@ -71,6 +71,23 @@ Es ist so gebaut, dass es andere Laptops in Ruhe lässt:
   neu einrichten. Es passiert nur nach deinem Ja, nicht mit fast leerem Akku, und Strg+C unterbricht es nicht.
 - Schlägt ein Schritt fehl, werden die Änderungen am System zurückgenommen. Koppeln lässt sich wiederholen.
 - Wird im Test ein fremder Finger angenommen, löscht es den Abdruck wieder.
+
+## Welche Laptops haben diesen Sensor?
+
+Bei diesen Lenovo-Modellen wurde ein `06cb:0081` gemeldet. **Getestet ist Fingerwake nur auf dem Yoga 720-15IKB.**
+
+| Reihe | Modelle |
+|---|---|
+| Yoga | 520-14IKB (81C8)*, 530-14IKB (81EK), 530-14ARR (81H9), 720-13IKB (80X6), **720-15IKB (80X7)**, 730-13IKB (81CT), 920-13IKB (80Y7), C930-13IKB (81C4) |
+| IdeaPad | 320-15IKB (81G3), 520-15IKB (81BF), 520S-14IKB (80X2) |
+| Flex | 5-1470 (81C9)*, 5-1570 (81CA), 6-14ARR (81HA), 6 (81EM)* |
+| V-Serie | V330-15IKB (81AX) |
+
+Quelle: [Linux-Hardware-Datenbank](https://linux-hardware.org/?id=usb:06cb-0081). Modelle mit * stammen von
+[Lenovos Treiberseite](https://support.lenovo.com/in/en/downloads/ds500624/) oder aus einer Treiber-Datenbank.
+
+Nicht jeder Laptop einer Reihe hat den Sensor, und es gibt mehrere Varianten davon. Ist deine nicht getestet,
+hört Fingerwake auf, bevor es etwas löscht.
 
 ## Geht das auch mit anderen Fingerabdruck-Sensoren?
 

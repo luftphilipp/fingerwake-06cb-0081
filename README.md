@@ -18,7 +18,7 @@ Do you have this sensor? This command shows a line if you do: `lsusb -d 06cb:008
 |---|---|
 | USB ID | `06cb:0081` (vendor Synaptics, Inc.; also written 06CB:0081 or `VID_06CB&PID_0081`) |
 | Sensor | Synaptics / Validity 57K0 FM-3297-014, firmware 6.7, match on host |
-| Known laptops | Lenovo Yoga 720-15IKB (80X7), Lenovo IdeaPad 520-15IKB |
+| Laptops | 16 Lenovo models of the Yoga, IdeaPad, Flex and V series, see [the list](#which-laptops-have-this-sensor); tested on the Yoga 720-15IKB (80X7) |
 | Systems | Debian, Ubuntu, Linux Mint, with fprintd and systemd |
 | Typical signs | `fprintd-enroll` says "No devices available"; the settings show no fingerprint login |
 | Not needed | a changed kernel, a changed libfprint, Wine or Windows |
@@ -73,6 +73,23 @@ It is made so that it leaves other laptops alone:
   happens only after you say yes, not with a nearly empty battery, and Ctrl+C cannot interrupt it.
 - If a step fails, the changes to your system are undone. A failed pairing can be repeated.
 - If the test finds that a wrong finger is accepted, that finger is deleted.
+
+## Which laptops have this sensor?
+
+These Lenovo models were reported with a `06cb:0081`. **Fingerwake itself is tested only on the Yoga 720-15IKB.**
+
+| Series | Models |
+|---|---|
+| Yoga | 520-14IKB (81C8)*, 530-14IKB (81EK), 530-14ARR (81H9), 720-13IKB (80X6), **720-15IKB (80X7)**, 730-13IKB (81CT), 920-13IKB (80Y7), C930-13IKB (81C4) |
+| IdeaPad | 320-15IKB (81G3), 520-15IKB (81BF), 520S-14IKB (80X2) |
+| Flex | 5-1470 (81C9)*, 5-1570 (81CA), 6-14ARR (81HA), 6 (81EM)* |
+| V series | V330-15IKB (81AX) |
+
+Source: [Linux hardware database](https://linux-hardware.org/?id=usb:06cb-0081). Models with * come from
+[Lenovo's driver page](https://support.lenovo.com/in/en/downloads/ds500624/) or a driver database.
+
+Not every laptop of a series has the sensor, and there are several variants of it. If yours is a variant that
+was not tested, Fingerwake stops before it erases anything.
 
 ## Does it work with other fingerprint sensors?
 
